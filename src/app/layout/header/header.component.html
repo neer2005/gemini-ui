@@ -1,0 +1,30 @@
+<header class="header">
+    <div class="header-left">
+        <button class="menu-btn" (click)="onMenuClick()" aria-label="Toggle sidebar" *ngIf="isCollapsed()">
+            <i class="pi pi-bars"></i>
+        </button>
+        <div class="logo" *ngIf="isCollapsed()">
+            <app-gemini-icon [size]="24" [gradient]="true"></app-gemini-icon>
+            <span class="logo-text">Gemini</span>
+        </div>
+    </div>
+
+    <div class="header-center">
+        <div class="model-selector">
+            <span class="model-name">Gemini</span>
+            <i class="pi pi-chevron-down"></i>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <button class="icon-btn" title="Gemini Advanced">
+            <i class="pi pi-sparkles"></i>
+        </button>
+        <button class="icon-btn" title="Apps">
+            <i class="pi pi-th-large"></i>
+        </button>
+        <button class="avatar-btn" title="Account">
+            <span class="avatar">U</span>
+        </button>
+    </div>
+</header>

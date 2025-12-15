@@ -1,0 +1,78 @@
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--gemini-bg);
+}
+
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.welcome-icon {
+    margin-bottom: 24px;
+}
+
+.welcome-title {
+    font-size: 3rem;
+    font-weight: 400;
+    margin: 0 0 16px;
+    display: flex;
+    gap: 12px;
+
+    .greeting {
+        color: var(--gemini-text);
+    }
+
+    .user-name {
+        font-weight: 500;
+    }
+}
+
+.welcome-subtitle {
+    font-size: 1.25rem;
+    color: var(--gemini-text-muted);
+    margin: 0;
+}
+
+.messages-list {
+    max-width: var(--input-max-width);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.input-area {
+    flex-shrink: 0;
+    background-color: var(--gemini-bg);
+    border-top: 1px solid var(--gemini-border);
+    padding-top: 16px;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .welcome-title {
+        font-size: 2rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1rem;
+    }
+
+    .messages-area {
+        padding: 16px;
+    }
+}

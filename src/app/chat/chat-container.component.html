@@ -1,0 +1,30 @@
+<div class="chat-container">
+    <!-- Messages Area -->
+    <div class="messages-area" #messagesContainer (scroll)="onScroll()">
+        <!-- Welcome Screen (when no messages) -->
+        @if (!activeConversation()?.messages?.length) {
+        <div class="welcome-screen">
+            <div class="welcome-icon">
+                <app-gemini-icon [size]="64" [gradient]="true" [animated]="true"></app-gemini-icon>
+            </div>
+            <h1 class="welcome-title">
+                <span class="greeting">Hi,</span>
+                <span class="user-name gemini-gradient-text">there</span>
+            </h1>
+            <p class="welcome-subtitle">How can I help you today?</p>
+        </div>
+        } @else {
+        <!-- Messages List -->
+        <div class="messages-list">
+            @for (message of activeConversation()?.messages; track message.id) {
+            <app-message [message]="message"></app-message>
+            }
+        </div>
+        }
+    </div>
+
+    <!-- Prompt Input -->
+    <div class="input-area">
+        <app-prompt-input (messageSent)="onMessageSent()"></app-prompt-input>
+    </div>
+</div>

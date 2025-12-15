@@ -1,0 +1,12 @@
+<div class="app-container" [class.sidebar-collapsed]="sidebarService.isCollapsed()">
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <app-header></app-header>
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

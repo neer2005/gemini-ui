@@ -1,0 +1,50 @@
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--gemini-bg);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: margin-left 0.2s ease;
+}
+
+.content-area {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+// Responsive: hide sidebar on mobile, show overlay
+@media (max-width: 768px) {
+    .app-container {
+        app-sidebar {
+            position: fixed;
+            left: -100%;
+            z-index: 1000;
+            transition: left 0.3s ease;
+
+            &.open {
+                left: 0;
+            }
+        }
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    // Overlay when sidebar is open
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+}

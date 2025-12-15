@@ -1,0 +1,224 @@
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--gemini-surface);
+    border-right: 1px solid var(--gemini-border);
+    padding: 12px;
+    transition: width 0.2s ease;
+    overflow: hidden;
+
+    &.collapsed {
+        width: var(--sidebar-collapsed-width);
+
+        .logo-section {
+            justify-content: center;
+        }
+
+        .new-chat-btn {
+            justify-content: center;
+            padding: 12px;
+
+            span {
+                display: none;
+            }
+        }
+    }
+}
+
+.toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--gemini-text);
+    transition: all 0.2s ease;
+    margin-bottom: 8px;
+
+    &:hover {
+        background-color: var(--gemini-surface-hover);
+    }
+
+    i {
+        font-size: 1.25rem;
+    }
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--gemini-text);
+    white-space: nowrap;
+}
+
+.new-chat-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--gemini-surface-alt);
+    border-radius: 24px;
+    color: var(--gemini-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: 24px;
+
+    &:hover {
+        background-color: var(--gemini-surface-hover);
+    }
+
+    i {
+        font-size: 1rem;
+    }
+}
+
+.conversations-section {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.section-header {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gemini-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.conversations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--gemini-text);
+    text-align: left;
+    transition: all 0.2s ease;
+    position: relative;
+
+    &:hover {
+        background-color: var(--gemini-surface-hover);
+
+        .conversation-actions {
+            opacity: 1;
+        }
+    }
+
+    &.active {
+        background-color: var(--gemini-surface-alt);
+    }
+
+    >i {
+        font-size: 1rem;
+        color: var(--gemini-text-muted);
+        flex-shrink: 0;
+    }
+}
+
+.conversation-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.conversation-title {
+    font-size: 0.875rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.conversation-date {
+    font-size: 0.75rem;
+    color: var(--gemini-text-muted);
+    margin-top: 2px;
+}
+
+.conversation-actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--gemini-text-muted);
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: var(--gemini-border);
+        color: var(--gemini-text);
+    }
+
+    &.pinned {
+        color: var(--gemini-accent);
+    }
+
+    &.delete:hover {
+        color: #ef4444;
+    }
+
+    i {
+        font-size: 0.75rem;
+    }
+}
+
+.bottom-section {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--gemini-border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--gemini-text-muted);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: var(--gemini-surface-hover);
+        color: var(--gemini-text);
+    }
+
+    i {
+        font-size: 1rem;
+    }
+}

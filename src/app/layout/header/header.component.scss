@@ -1,0 +1,121 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding: 0 16px;
+    background-color: var(--gemini-bg);
+    border-bottom: 1px solid var(--gemini-border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--gemini-text);
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: var(--gemini-surface-hover);
+    }
+
+    i {
+        font-size: 1.25rem;
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-text {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--gemini-text);
+}
+
+.header-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.model-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--gemini-text);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: var(--gemini-surface-hover);
+    }
+
+    .model-name {
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    i {
+        font-size: 0.75rem;
+        color: var(--gemini-text-muted);
+    }
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--gemini-text-muted);
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: var(--gemini-surface-hover);
+        color: var(--gemini-text);
+    }
+
+    i {
+        font-size: 1.125rem;
+    }
+}
+
+.avatar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gemini-accent), #9b72cb);
+    color: white;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: transform 0.2s ease;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
