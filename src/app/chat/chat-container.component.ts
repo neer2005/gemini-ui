@@ -1,5 +1,5 @@
 import { Component, inject, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ChatService } from '../core/services/chat.service';
 import { MessageComponent } from './message/message.component';
 import { PromptInputComponent } from './prompt-input/prompt-input.component';
@@ -8,7 +8,7 @@ import { GeminiIconComponent } from '../shared/icons/gemini-icon.component';
 @Component({
     selector: 'app-chat-container',
     standalone: true,
-    imports: [CommonModule, MessageComponent, PromptInputComponent, GeminiIconComponent],
+    imports: [MessageComponent, PromptInputComponent, GeminiIconComponent],
     templateUrl: './chat-container.component.html',
     styleUrl: './chat-container.component.scss'
 })

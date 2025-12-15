@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ChatService } from '../../core/services/chat.service';
 import { SidebarService } from '../../core/services/sidebar.service';
 import { GeminiIconComponent } from '../../shared/icons/gemini-icon.component';
@@ -7,7 +7,7 @@ import { GeminiIconComponent } from '../../shared/icons/gemini-icon.component';
 @Component({
     selector: 'app-sidebar',
     standalone: true,
-    imports: [CommonModule, GeminiIconComponent],
+    imports: [GeminiIconComponent],
     templateUrl: './sidebar.component.html',
     styleUrl: './sidebar.component.scss'
 })

@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Message } from '../../core/models/message.model';
 import { GeminiIconComponent } from '../../shared/icons/gemini-icon.component';
 
 @Component({
     selector: 'app-message',
     standalone: true,
-    imports: [CommonModule, GeminiIconComponent],
+    imports: [GeminiIconComponent],
     templateUrl: './message.component.html',
     styleUrl: './message.component.scss'
 })

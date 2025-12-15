@@ -1,39 +1,41 @@
 <div class="prompt-container">
-    <!-- Suggestion Chips -->
-    <div class="suggestion-chips" *ngIf="!chatService.activeConversation()?.messages?.length">
-        @for (chip of suggestionChips; track chip.id) {
+  <!-- Suggestion Chips -->
+  @if (!chatService.activeConversation()?.messages?.length) {
+    <div class="suggestion-chips">
+      @for (chip of suggestionChips; track chip.id) {
         <button class="chip" (click)="onSuggestionClick(chip.prompt)">
-            <i [class]="chip.icon"></i>
-            <span>{{ chip.label }}</span>
+          <i [class]="chip.icon"></i>
+          <span>{{ chip.label }}</span>
         </button>
-        }
+      }
+    </div>
+  }
+
+  <!-- Input Area -->
+  <div class="input-wrapper">
+    <button class="upload-btn" (click)="onUploadClick()" title="Upload file" [disabled]="isLoading()">
+      <i class="pi pi-plus"></i>
+    </button>
+
+    <div class="textarea-wrapper">
+      <textarea #textareaRef [(ngModel)]="prompt" (input)="onInput()" (keydown)="onKeydown($event)"
+      placeholder="Type, talk, or share a photo" rows="1" [disabled]="isLoading()"></textarea>
     </div>
 
-    <!-- Input Area -->
-    <div class="input-wrapper">
-        <button class="upload-btn" (click)="onUploadClick()" title="Upload file" [disabled]="isLoading()">
-            <i class="pi pi-plus"></i>
-        </button>
+    <div class="input-actions">
+      <button class="mic-btn" (click)="onMicClick()" title="Voice input" [disabled]="isLoading()">
+        <i class="pi pi-microphone"></i>
+      </button>
 
-        <div class="textarea-wrapper">
-            <textarea #textareaRef [(ngModel)]="prompt" (input)="onInput()" (keydown)="onKeydown($event)"
-                placeholder="Type, talk, or share a photo" rows="1" [disabled]="isLoading()"></textarea>
-        </div>
-
-        <div class="input-actions">
-            <button class="mic-btn" (click)="onMicClick()" title="Voice input" [disabled]="isLoading()">
-                <i class="pi pi-microphone"></i>
-            </button>
-
-            <button class="send-btn" (click)="onSubmit()" [disabled]="!prompt.trim() || isLoading()"
-                title="Send message">
-                <i class="pi pi-send"></i>
-            </button>
-        </div>
+      <button class="send-btn" (click)="onSubmit()" [disabled]="!prompt.trim() || isLoading()"
+        title="Send message">
+        <i class="pi pi-send"></i>
+      </button>
     </div>
+  </div>
 
-    <!-- Footer Info -->
-    <div class="footer-info">
-        <span>Gemini may display inaccurate info, including about people, so double-check its responses.</span>
-    </div>
+  <!-- Footer Info -->
+  <div class="footer-info">
+    <span>Gemini may display inaccurate info, including about people, so double-check its responses.</span>
+  </div>
 </div>

@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { SidebarService } from '../../core/services/sidebar.service';
 import { GeminiIconComponent } from '../../shared/icons/gemini-icon.component';
 
 @Component({
     selector: 'app-header',
     standalone: true,
-    imports: [CommonModule, GeminiIconComponent],
+    imports: [GeminiIconComponent],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss'
 })

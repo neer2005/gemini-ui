@@ -1,81 +1,88 @@
-<aside 
+<aside
   class="sidebar"
   [class.collapsed]="isCollapsed()"
->
+  >
   <!-- Toggle Button -->
-  <button 
+  <button
     class="toggle-btn"
     (click)="onToggleSidebar()"
     [attr.aria-label]="isCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
-  >
+    >
     <i class="pi" [class.pi-bars]="isCollapsed()" [class.pi-times]="!isCollapsed()"></i>
   </button>
 
   <!-- Logo Section -->
   <div class="logo-section">
     <app-gemini-icon [size]="28" [gradient]="true"></app-gemini-icon>
-    <span class="logo-text" *ngIf="!isCollapsed()">Gemini</span>
+    @if (!isCollapsed()) {
+      <span class="logo-text">Gemini</span>
+    }
   </div>
 
   <!-- New Chat Button -->
-  <button 
+  <button
     class="new-chat-btn"
     (click)="onNewChat()"
     [attr.title]="isCollapsed() ? 'New Chat' : ''"
-  >
+    >
     <i class="pi pi-plus"></i>
-    <span *ngIf="!isCollapsed()">New chat</span>
+    @if (!isCollapsed()) {
+      <span>New chat</span>
+    }
   </button>
 
   <!-- Conversations List -->
-  <div class="conversations-section" *ngIf="!isCollapsed()">
-    <div class="section-header">
-      <span>Recent</span>
-    </div>
-    
-    <div class="conversations-list">
-      @for (conversation of conversations(); track conversation.id) {
-        <button
-          class="conversation-item"
-          [class.active]="activeConversationId()?.id === conversation.id"
-          (click)="onSelectConversation(conversation.id)"
-        >
-          <i class="pi pi-comment"></i>
-          <div class="conversation-content">
-            <span class="conversation-title">{{ conversation.title }}</span>
-            <span class="conversation-date">{{ formatDate(conversation.updatedAt) }}</span>
-          </div>
-          <div class="conversation-actions">
-            <button 
-              class="action-btn"
-              (click)="onTogglePin($event, conversation.id)"
-              [class.pinned]="conversation.isPinned"
-              title="Pin conversation"
+  @if (!isCollapsed()) {
+    <div class="conversations-section">
+      <div class="section-header">
+        <span>Recent</span>
+      </div>
+      <div class="conversations-list">
+        @for (conversation of conversations(); track conversation.id) {
+          <button
+            class="conversation-item"
+            [class.active]="activeConversationId()?.id === conversation.id"
+            (click)="onSelectConversation(conversation.id)"
             >
-              <i class="pi" [class.pi-bookmark-fill]="conversation.isPinned" [class.pi-bookmark]="!conversation.isPinned"></i>
-            </button>
-            <button 
-              class="action-btn delete"
-              (click)="onDeleteConversation($event, conversation.id)"
-              title="Delete conversation"
-            >
-              <i class="pi pi-trash"></i>
-            </button>
-          </div>
-        </button>
-      }
+            <i class="pi pi-comment"></i>
+            <div class="conversation-content">
+              <span class="conversation-title">{{ conversation.title }}</span>
+              <span class="conversation-date">{{ formatDate(conversation.updatedAt) }}</span>
+            </div>
+            <div class="conversation-actions">
+              <button
+                class="action-btn"
+                (click)="onTogglePin($event, conversation.id)"
+                [class.pinned]="conversation.isPinned"
+                title="Pin conversation"
+                >
+                <i class="pi" [class.pi-bookmark-fill]="conversation.isPinned" [class.pi-bookmark]="!conversation.isPinned"></i>
+              </button>
+              <button
+                class="action-btn delete"
+                (click)="onDeleteConversation($event, conversation.id)"
+                title="Delete conversation"
+                >
+                <i class="pi pi-trash"></i>
+              </button>
+            </div>
+          </button>
+        }
+      </div>
     </div>
-  </div>
+  }
 
   <!-- Bottom Section -->
-  <div class="bottom-section" *ngIf="!isCollapsed()">
-    <button class="nav-item">
-      <i class="pi pi-cog"></i>
-      <span>Settings</span>
-    </button>
-    <button class="nav-item">
-      <i class="pi pi-question-circle"></i>
-      <span>Help</span>
-    </button>
-  </div>
+  @if (!isCollapsed()) {
+    <div class="bottom-section">
+      <button class="nav-item">
+        <i class="pi pi-cog"></i>
+        <span>Settings</span>
+      </button>
+      <button class="nav-item">
+        <i class="pi pi-question-circle"></i>
+        <span>Help</span>
+      </button>
+    </div>
+  }
 </aside>
